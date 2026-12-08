@@ -1,0 +1,96 @@
+{
+  "version": "1.0.0",
+  "dataset_notice": "All records analyzed by this configuration are synthetic sample data generated for internal controls and analytics demonstration.",
+  "audit_disclaimer": "Triggered rules indicate potential financial irregularities, data-quality issues, or internal control gaps requiring review; they do not represent confirmed fraud.",
+  "risk_tiers": {
+    "low_max": 24,
+    "medium_max": 49,
+    "high_max": 74
+  },
+  "rules": {
+    "DUP_EXACT_INVOICE_NUMBER": {
+      "enabled": true,
+      "category": "Duplicate Invoice",
+      "severity": "High",
+      "points": 45,
+      "description": "Multiple invoice records exist for the same vendor with an identical normalized invoice number."
+    },
+    "DUP_SAME_AMOUNT_WINDOW": {
+      "enabled": true,
+      "category": "Duplicate Invoice",
+      "severity": "Medium",
+      "points": 30,
+      "window_days": 7,
+      "description": "Same vendor billed the identical dollar amount across distinct invoices within the configured day window."
+    },
+    "PAYMENT_WITHOUT_APPROVAL": {
+      "enabled": true,
+      "category": "Unapproved Payment",
+      "severity": "Critical",
+      "points": 55,
+      "description": "A payment was settled or placed in processing for an invoice that is not Approved or lacks an approver ID."
+    },
+    "HIGH_VALUE_STAT_OUTLIER": {
+      "enabled": true,
+      "category": "High-Value Outlier",
+      "severity": "Medium",
+      "points": 25,
+      "modified_z_threshold": 3.5,
+      "iqr_multiplier": 2.0,
+      "min_category_samples": 5,
+      "hard_amount_threshold": 50000.0,
+      "description": "Invoice amount exceeds the statistical vendor-category baseline (Modified Z-score and IQR fences) or the absolute high-value review threshold."
+    },
+    "HIGH_VALUE_NO_PO": {
+      "enabled": true,
+      "category": "High-Value Outlier",
+      "severity": "High",
+      "points": 35,
+      "amount_threshold": 15000.0,
+      "description": "Invoice amount exceeds the purchase-order threshold without a valid purchase order reference."
+    },
+    "MISSING_VENDOR_TAX_ID": {
+      "enabled": true,
+      "category": "Vendor Data Quality",
+      "severity": "Medium",
+      "points": 20,
+      "description": "Vendor master record is missing a Tax ID."
+    },
+    "MISSING_VENDOR_BANK": {
+      "enabled": true,
+      "category": "Vendor Data Quality",
+      "severity": "High",
+      "points": 30,
+      "description": "Vendor master record is missing bank account verification digits."
+    },
+    "MISSING_VENDOR_EMAIL": {
+      "enabled": true,
+      "category": "Vendor Data Quality",
+      "severity": "Low",
+      "points": 10,
+      "description": "Vendor master record is missing a billing contact email."
+    },
+    "INACTIVE_VENDOR_ACTIVITY": {
+      "enabled": true,
+      "category": "Internal Control Gap",
+      "severity": "High",
+      "points": 40,
+      "description": "Transaction was recorded against a vendor whose status is Inactive or Pending Review."
+    },
+    "OVERPAYMENT_OR_SPLIT_EXCESS": {
+      "enabled": true,
+      "category": "Internal Control Gap",
+      "severity": "High",
+      "points": 40,
+      "tolerance": 0.01,
+      "description": "Total active payments linked to the invoice exceed the billed invoice amount."
+    },
+    "SELF_APPROVAL_SOD": {
+      "enabled": true,
+      "category": "Internal Control Gap",
+      "severity": "High",
+      "points": 35,
+      "description": "Potential segregation-of-duties gap where the invoice submitter also approved the invoice or released the payment."
+    }
+  }
+}

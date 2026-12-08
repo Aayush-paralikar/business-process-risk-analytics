@@ -1,0 +1,19 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Generated data and SQLite database artifacts
+data/raw/*.csv
+data/db/*.db
+data/db/*.db-journal
+data/db/*.db-wal
+
+# IDE and OS files
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
